@@ -34,11 +34,40 @@ void insertChar(editor *user) {
 
     if (current->length >= current->capacity) createGap(user);
 
-    current->data[user->gap.gapStart++] = user->keySequence[0];
-    moveRight(user);
-    current->length++;
+    if (user->keySequence[0] == '\n') insertNewLine(user);
+
+    else {
+        current->data[user->gap.gapStart++] = user->keySequence[0];
+        moveRight(user);
+        current->length++;
+        
+        redrawLine(user);
+    }
     
-    redrawLine(user);
+}
+
+void insertNewLine(editor *user) {
+    int ypos = user->ypos;
+    user->file.lines[ypos].data[user->gap.gapStart++] = '\n';
+
+    line *newLines = realloc(user->file.lines, ++user->file.numLines * sizeof(line));
+    if (newLines == NULL) return;
+
+    // shift all lines past new line down one
+    user->file.lines = newLines;
+    for (int i = user->file.numLines; i >= user->ypos; i--) {
+        user->file.lines[i] = user->file.lines[i - 1];
+    }
+
+    memcpy(user->file.lines[ypos + 1].data, 
+        &(user->file.lines[ypos].data[user->gap.gapEnd]), 
+        user->file.lines[ypos].capacity - user->gap.gapEnd);
+    
+    for (int i = 0; i < user->file.numLines; i++) {
+        redrawLine(user);
+        user->ypos++;
+    }
+    
 }
 
 // void delChar(editor *user) {

@@ -13,7 +13,7 @@ void parseKeySequence(editor *user) {
     // keep reading bytes until theres nothing to read
     while (user->keySequenceLen < sizeof(user->keySequence)) {
 
-        if (readyToRead(user)) {
+        if (readyToRead()) {
             read(STDIN_FILENO, &user->keySequence[user->keySequenceLen], 1);
             user->keySequenceLen++;
         }

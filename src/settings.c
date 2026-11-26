@@ -20,7 +20,7 @@ void restoreSettings(editor *user) {
 read() waits for a byte wether there is one or not
 this function sets a time interval where read() will stop looking for bytes after it
 */ 
-int readyToRead(editor *user)
+int readyToRead()
 {
     fd_set set;
 

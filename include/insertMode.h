@@ -10,6 +10,7 @@
 
 void insertMode(editor *user);
 void insertChar(editor *user);
+void insertNewLine(editor *user);
 void backspace(editor *user);
 void insert(editor *user);
 void delChar(editor *user);
